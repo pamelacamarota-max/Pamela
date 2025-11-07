@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imagem/revenue.ico" type="image/x-icon">
+    <title>Só um aumentinho</title>
+    <style>
+        /* CSS Integrado (baseado no seu estilo) */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            background-color: black;
+            overflow: hidden;
+            min-height: 100vh; /* Garante que o body ocupa toda a altura */
+            position: relative; /* Para posicionamento do rodapé */
+        }
+
+        img {
+            width: 400px;
+            height: auto;
+            margin-top: 80px;
+        }
+
+        .background {
+            position: absolute;
+            opacity: 0.5;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            top: 0;
+            left: 0;
+            object-fit: cover; /* Garante que o gif de fundo cubra a tela */
+        }
+
+        h1 {
+            color: rgb(255, 190, 26); 
+            font-size: 64px; 
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; 
+            letter-spacing: 0.5px; 
+            font-weight: 400; 
+            translate: 0 -50px; 
+            text-shadow: 0 0 8px black;
+        }
+
+        p {
+            color: white; 
+            font-size: 32px; 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
+            translate: 0 -55px; 
+            font-weight: 700; 
+            text-shadow: 0 0 6px black; 
+            text-align: center;
+        }
+
+        .botoes {
+            position: relative; /* Fundamental para delimitar a área de fuga */
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Centraliza verticalmente o botão fugitivo */
+            gap: 2rem;
+            margin-top: -30px;
+            width: 80%; /* Define uma área razoável para a fuga */
+            height: 150px; /* Define a altura da área de fuga */
+        }
+
+        button {
+            width: 250px;
+            color: white;
+            height: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            border: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        /* Estilo do botão CLARO */
+        #pos {
+            background: linear-gradient(145deg, rgb(13, 60, 190), rgb(22, 123, 231));
+            box-shadow: 0 0 20px rgb(12, 76, 196);
+            z-index: 10; /* Garante que o botão 'Sim' está sempre clicável */
+        }
+
+        #pos:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 60px rgb(1, 90, 255);
+            transition: 0.5s;
+        }
+
+        /* Estilo do botão NÃO (O fujão) */
+        #neg {
+            position: absolute; /* ESSENCIAL para a fuga */
+            background: linear-gradient(145deg, rgb(219, 5, 5), rgb(249, 65, 65));
+            box-shadow: 0 0 20px rgb(255, 0, 0);
+            left: 65%; /* Posição inicial */
+            transition: all 0.1s ease-out; /* Suaviza o movimento */
+        }
+
+        #rodape {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 30px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #FFFFFF;
+            text-align: center;
+            padding-top: 20px;
+            z-index: 20;
+        }
+
+        a {
+            text-decoration: none;
+            color: aqua;
+        }
+
+        a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="imagem/mendigo-pica-pau.webp" alt="Mendigo do Pica-Pau">
+    <h1>Olá, Jãozin</h1>
+    <p> Poderia, por gentileza,<br> me dar um aumento?</p>
+    
+    <div class="botoes">
+        <a href="./obrigado.html"><button id="pos">CLARO, MINHA MELHOR FUNCIONÁRIA</button></a>
+        
+        <button id="neg">NÃO</button>
+    </div>
+
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTY0eXRyY3Vtb3FkcXJuaHFhdzRieHp5bnhzNno4a2ZsOHVrbDhpeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/oKIpjhMbrEmsM8Ydt9/giphy.gif" alt="Chuva de Fundo em .gif" class="background">
+
+    <footer id="rodape">
+        <span>&copy Copyright 2024 -
+            <script>document.write(new Date().getFullYear());</script> Desenvolvido por <a
+                href="https://github.com/pedrofratassi" target="_blank"
+                rel="noopener noreferrer">Pedro Fratassi</a> & <a
+                href="https://github.com/natanloc/pedir-aumento-tiktok" target="_blank"
+                rel="noopener noreferrer">Natan Loc</a> Todos os Direitos Reservados.
+        </span>
+    </footer>
+
+    <script>
+        const botao = document.querySelector('#neg');
+        const containerBotoes = document.querySelector('.botoes');
+        
+        // Adiciona o listener para a função de fuga
+        botao.addEventListener("mouseover", function () {
+            const containerRect = containerBotoes.getBoundingClientRect();
+            const btnRect = botao.getBoundingClientRect();
+
+            // Calcule a área máxima de movimento (dentro do container)
+            // Use 40 como margem para evitar que o botão saia completamente
+            const maxX = containerRect.width - btnRect.width - 40; 
+            const maxY = containerRect.height - btnRect.height - 40;
+            
+            // Gere posições aleatórias
+            const novoX = Math.random() * maxX;
+            const novoY = Math.random() * maxY;
+
+            // Aplique a nova posição usando 'left' e 'top'
+            botao.style.left = `${novoX}px`;
+            botao.style.top = `${novoY}px`;
+
+            // Garante que o botão não use a transformação original do CSS
+            botao.style.transform = 'none'; 
+        })
+    </script>
+</body>
+</html>
